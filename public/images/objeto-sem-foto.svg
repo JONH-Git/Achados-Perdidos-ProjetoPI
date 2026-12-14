@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Objeto sem foto">
+  <defs>
+    <clipPath id="topo">
+      <polygon points="100,48 160,78 100,108 40,78"/>
+    </clipPath>
+  </defs>
+  <rect width="200" height="200" rx="16" fill="#eef2f6"/>
+  <!-- lado esquerdo e lado direito da caixa -->
+  <polygon points="40,78 100,108 100,168 40,138" fill="#c19a5f" stroke="#8a6a3d" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="160,78 100,108 100,168 160,138" fill="#a9824a" stroke="#8a6a3d" stroke-width="3" stroke-linejoin="round"/>
+  <!-- tampa com a fita -->
+  <polygon points="100,48 160,78 100,108 40,78" fill="#dcc08f" stroke="#8a6a3d" stroke-width="3" stroke-linejoin="round"/>
+  <g clip-path="url(#topo)">
+    <polygon points="64,66 124,96 136,90 76,60" fill="#f3e7cd"/>
+  </g>
+  <polygon points="100,48 160,78 100,108 40,78" fill="none" stroke="#8a6a3d" stroke-width="3" stroke-linejoin="round"/>
+  <text x="100" y="190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#6b7a89">Sem foto</text>
+</svg>

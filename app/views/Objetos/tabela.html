@@ -1,0 +1,50 @@
+#{if objetos}
+<table>
+    <thead>
+        <tr>
+            <th>Objeto</th>
+            <th>Status</th>
+            <th>Local</th>
+            <th>Data</th>
+            <th>Responsável</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        #{list items:objetos, as:'objeto'}
+        <tr>
+            <td>${objeto.nome}</td>
+
+            <td>
+                <span class="badge badge-${objeto.statusObjeto.name().toLowerCase()}">${objeto.statusObjeto.rotulo}</span>
+            </td>
+
+            <td class="desc-cell">
+                <span class="truncated-text">${objeto.local?.length() > 15 ? objeto.local.substring(0, 15) + '...' : objeto.local}</span>
+                <div class="tooltip-box">${objeto.local}</div>
+            </td>
+
+            <td>${objeto.dataAchado?.format('dd/MM/yyyy')}</td>
+
+            <td><a href="@{Usuarios.perfil(objeto.usuario.id)}">${objeto.usuario.nome}</a></td>
+
+            <td class="desc-cell">
+                <span class="truncated-text">${objeto.descricao?.length() > 15 ? objeto.descricao.substring(0, 15) + '...' : objeto.descricao}</span>
+                <div class="tooltip-box">${objeto.descricao}</div>
+            </td>
+
+            <td class="acoes">
+                #{if usuarioLogado}
+                <a href="@{Objetos.detalhar(objeto.id)}" class="btn-action">Ver</a>
+                #{/if}
+                #{acoesObjeto objeto:objeto, usuario:usuarioLogado /}
+            </td>
+        </tr>
+        #{/list}
+    </tbody>
+</table>
+#{/if}
+#{else}
+<p class="empty-message">Nenhum objeto encontrado.</p>
+#{/else}

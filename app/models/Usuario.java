@@ -1,5 +1,6 @@
 package models;
 
+import play.data.binding.NoBinding;
 import play.data.validation.*;
 import play.db.jpa.Model;
 
@@ -10,31 +11,35 @@ import javax.persistence.Enumerated;
 @Entity
 public class Usuario extends Model {
 
-    @Required
-    @MinSize(value = 4, message = "O nome deve ter, no mínimo, 4 caracteres!")
+    @Required(message = "Informe o seu nome.")
+    @MinSize(value = 4, message = "O nome deve ter pelo menos 4 caracteres.")
     public String nome;
 
-    @Required
-    @MinSize(value = 6, message = "A senha deve ter, no mínimo, 6 caracteres!")
+    @Required(message = "Informe uma senha.")
+    @MinSize(value = 6, message = "A senha deve ter pelo menos 6 caracteres.")
     public String senha;
 
-    @Required
-    @Email
-    @Unique(message= "Este email já pertence a um usuário!")
+    @Required(message = "Informe o seu e-mail.")
+    @Email(message = "E-mail inválido. Use o formato nome@exemplo.com.")
+    @Unique(message = "Este e-mail já está cadastrado.")
     public String email;
 
-    @Required
+    // Opcional (o formulário diz "Turma (opcional)"; os ADMs não têm turma)
     public String turma;
 
-    @Required
-    @MinSize(value = 9, message = "O telefone deve ter, no mínimo, 9 digitos!")
-    @MaxSize(value = 11, message = "O telefone deve ter, no máximo, 11 digitos!")
-    @Unique
+    @Required(message = "Informe o seu telefone.")
+    @MinSize(value = 9, message = "O telefone deve ter exatamente 9 caracteres, no formato 9999-9999.")
+    @MaxSize(value = 9, message = "O telefone deve ter exatamente 9 caracteres, no formato 9999-9999.")
+    @Unique(message = "Este telefone já está cadastrado.")
     public String telefone;
 
+    // @NoBinding nos dois campos abaixo: ninguém pode se tornar ADM
+    // nem reativar uma conta mexendo no formulário.
+    @NoBinding
     @Enumerated(EnumType.STRING)
     public Status status;
 
+    @NoBinding
     @Enumerated(EnumType.STRING)
     public TipoUsuario tipoUsuario;
 
@@ -50,5 +55,29 @@ public class Usuario extends Model {
         this.telefone = telefone;
         this.status = Status.ATIVO;
         this.tipoUsuario = tipoUsuario;
+    }
+
+    public boolean isAdm() {
+        return tipoUsuario == TipoUsuario.ADM;
+    }
+
+    // Perfil de ADM só pode ser visto por ADM (ou pelo próprio ADM).
+    // Perfil de usuário comum pode ser visto por qualquer usuário logado.
+    public boolean podeSerVistoPor(Usuario quem) {
+        if (quem == null) {
+            return false;
+        }
+        if (quem.isAdm() || quem.id.equals(this.id)) {
+            return true;
+        }
+        return !this.isAdm();
+    }
+
+    // Só o próprio usuário ou um ADM pode editar/remover esta conta.
+    public boolean podeSerAlteradoPor(Usuario quem) {
+        if (quem == null) {
+            return false;
+        }
+        return quem.isAdm() || quem.id.equals(this.id);
     }
 }

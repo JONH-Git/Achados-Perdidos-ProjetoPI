@@ -7,44 +7,97 @@
 
 <div class="form-container">
     <div class="form-header">
+        #{if objeto?.id}
+        <h2>✏️ Editar Objeto</h2>
+        #{/if}
+        #{else}
         <h2>📦 Registrar Objeto</h2>
+        #{/else}
 
         #{ifErrors}
-        <h3 class="error-message">Revise as informações do formulário!</h3>
+        <h3 class="error-messagem-form">Revise as informações do formulário!</h3>
         #{/ifErrors}
 
         #{else}
-        <p>Informe os detalhes do item encontrado.</p>
+        <p>Informe os detalhes do objeto.</p>
         #{/else}
     </div>
 
-    <form action="@{Objetos.salvar()}" method="POST" id="formObjeto">
+    <form action="@{Objetos.salvar()}" method="POST" id="formObjeto" enctype="multipart/form-data">
         <input type="hidden" name="objeto.id" value="${objeto?.id}">
 
         <div class="form-group">
             <label for="nome">Nome do Objeto:</label>
-            <span class="error-message">#{error 'objeto.nome' /}</span>
-            <input type="text" id="nome" name="objeto.nome" value="${objeto?.nome}" placeholder="Ex: Mochila preta">
+            <input type="text" id="nome" name="objeto.nome" value="${objeto?.nome}" placeholder="Ex: Mochila preta"
+                #{ifError 'objeto.nome'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'objeto.nome' /}</span>
+        </div>
+
+        <div class="form-group">
+            <label>Situação do objeto:</label>
+            <div class="radio-group">
+
+                <label class="radio-option">
+                    <input type="radio" name="objeto.statusObjeto" value="ACHADO"
+                        ${(!objeto?.statusObjeto || objeto.statusObjeto.name()=='ACHADO') ? 'checked' : '' }>
+                    <span>Achado</span>
+                </label>
+
+                <label class="radio-option">
+                    <input type="radio" name="objeto.statusObjeto" value="PERDIDO"
+                        ${objeto?.statusObjeto?.name()=='PERDIDO' ? 'checked' : '' }>
+                    <span>Perdido</span>
+                </label>
+
+                #{if objeto?.id}
+                <label class="radio-option">
+                    <input type="radio" name="objeto.statusObjeto" value="DEVOLVIDO"
+                        ${objeto?.statusObjeto?.name()=='DEVOLVIDO' ? 'checked' : '' }>
+                    <span>Devolvido</span>
+                </label>
+                #{/if}
+
+            </div>
+            <span class="field-error">#{error 'objeto.statusObjeto' /}</span>
         </div>
 
         <div class="form-group">
             <label for="local">Local onde foi encontrado/perdido:</label>
-            <span class="error-message">#{error 'objeto.local' /}</span>
             <input type="text" id="local" name="objeto.local" value="${objeto?.local}"
-                placeholder="Ex: Biblioteca, Bloco A...">
+                placeholder="Ex: Biblioteca, perto das mesas"
+                #{ifError 'objeto.local'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'objeto.local' /}</span>
         </div>
 
         <div class="form-group">
             <label for="dataAchado">Data do Ocorrido:</label>
-            <span class="error-message">#{error 'objeto.dataAchado' /}</span>
             <input type="date" id="dataAchado" name="objeto.dataAchado"
-                value="${objeto?.dataAchado?.format('yyyy-MM-dd')}">
+                value="${objeto?.dataAchado?.format('yyyy-MM-dd')}"
+                #{ifError 'objeto.dataAchado'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'objeto.dataAchado' /}</span>
         </div>
 
         <div class="form-group">
             <label for="descricao">Descrição:</label>
-            <span class="error-message">#{error 'objeto.descricao' /}</span>
-            <textarea id="descricao" name="objeto.descricao" rows="4">${objeto?.descricao}</textarea>
+            <textarea id="descricao" name="objeto.descricao" rows="4"
+                placeholder="Ex: Garrafa térmica azul com um adesivo na tampa"
+                #{ifError 'objeto.descricao'}class="input-error"#{/ifError}>${objeto?.descricao}</textarea>
+            <span class="field-error">#{error 'objeto.descricao' /}</span>
+        </div>
+
+        <div class="form-group">
+            <label for="foto">Foto do objeto (opcional):</label>
+            <input type="file" id="foto" name="foto" accept="image/png, image/jpeg, image/gif"
+                #{ifError 'foto'}class="input-error"#{/ifError}>
+            <span class="field-hint">Formatos JPG, PNG ou GIF, com até 2 MB.</span>
+            <span class="field-error">#{error 'foto' /}</span>
+
+            #{if objeto?.temFoto()}
+            <span class="field-hint">Este objeto já tem uma foto. Escolha outro arquivo para trocá-la.</span>
+            <label class="check-option">
+                <input type="checkbox" name="removerFoto" value="true"> Remover a foto atual
+            </label>
+            #{/if}
         </div>
 
         <div class="form-actions">

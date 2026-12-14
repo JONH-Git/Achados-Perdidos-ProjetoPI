@@ -1,7 +1,6 @@
 package controllers;
 
 import models.Status;
-import models.TipoUsuario;
 import models.Usuario;
 import play.mvc.Controller;
 
@@ -12,27 +11,24 @@ public class Login extends Controller {
     }
 
     public static void logar(String email, String senha) {
-        if (session.contains("usuarioId")) {
-            flash.put("info", "O usuário já está logado!");
-            Application.index();
-        }
 
         if (email == null || email.trim().isEmpty() || senha == null || senha.trim().isEmpty()) {
             flash.error("As credenciais devem ser informadas!");
             form();
         }
 
-        Usuario usuario = Usuario.find("email = ?1 and senha = ?2 and status = ?3", email, senha, Status.ATIVO).first();
+        Usuario usuario = Usuario.find("email = ?1 and senha = ?2 and status = ?3", email.trim(), senha, Status.ATIVO).first();
 
         if (usuario == null) {
             flash.error("Credenciais inválidas!");
             form();
         }
 
+        // Limpa qualquer sessão anterior (evita sobrar a marca de ADM de outro login)
+        session.clear();
         session.put("usuarioId", usuario.id);
-        session.put("username", usuario.nome);
 
-        if (usuario.tipoUsuario == TipoUsuario.ADM) {
+        if (usuario.isAdm()) {
             session.put("ADM", true);
         }
 

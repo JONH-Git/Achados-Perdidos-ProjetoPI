@@ -7,14 +7,19 @@
 
 <div class="form-container">
     <div class="form-header">
+        #{if usuario?.id}
+        <h2>✏️ Editar Dados</h2>
+        #{/if}
+        #{else}
         <h2>👤 Cadastrar Pessoa</h2>
+        #{/else}
 
         #{ifErrors}
-        <h3 class="error-message">Revise as informações do formulário!</h3>
+        <h3 class="error-messagem-form">Revise as informações do formulário!</h3>
         #{/ifErrors}
 
         #{else}
-        <p>Preencha os dados abaixo para registrar-se.</p>
+        <p>Preencha os dados abaixo.</p>
         #{/else}
 
     </div>
@@ -23,28 +28,30 @@
 
         <input type="hidden" name="usuario.id" value="${usuario?.id}">
 
-        <div class="form-group"> 
+        <div class="form-group">
             <label for="nome">Nome Completo:</label>
-            <span class="error-message">#{error 'usuario.nome' /}</span>
-            <input type="text" id="nome" name="usuario.nome" value="${usuario?.nome}" placeholder="Ex: José da Silva">
+            <input type="text" id="nome" name="usuario.nome" value="${usuario?.nome}" placeholder="Ex: José da Silva"
+                #{ifError 'usuario.nome'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'usuario.nome' /}</span>
         </div>
 
         <div class="form-group">
             <label for="email">E-mail (Institucional ou Pessoal):</label>
-            <span class="error-message">#{error 'usuario.email' /}</span>
             <input type="email" id="email" name="usuario.email" value="${usuario?.email}"
-                placeholder="Ex: jose@academico.ifrn.edu.br">
+                placeholder="Ex: jose@academico.ifrn.edu.br"
+                #{ifError 'usuario.email'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'usuario.email' /}</span>
         </div>
 
-        <div class="form-group"> 
-            <label for="email">Senha:</label>
-            <span class="error-message">#{error 'usuario.senha' /}</span>
-            <input type="password" id="senha" name="usuario.senha" value="${usuario?.senha}">
+        <div class="form-group">
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="usuario.senha" value="${usuario?.senha}"
+                #{ifError 'usuario.senha'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'usuario.senha' /}</span>
         </div>
 
-        <div class="form-group"> 
-            <label for="turma">Turma:</label>
-            <span class="error-message">#{error 'usuario.turma' /}</span>
+        <div class="form-group">
+            <label for="turma">Turma (opcional):</label>
             <select id="turma" name="usuario.turma">
                 <option value="">Selecione a turma...</option>
                 <optgroup label="Informática (INFO)">
@@ -68,14 +75,15 @@
             </select>
         </div>
 
-        <div class="form-group"> 
+        <div class="form-group">
             <label for="telefone">Telefone / WhatsApp:</label>
-            <span class="error-message">#{error 'usuario.telefone' /}</span>
             <input type="text" id="telefone" name="usuario.telefone" value="${usuario?.telefone}"
-                placeholder="Ex: sem espaços, parênteses e traço: (84) 99999-9999">
+                placeholder="Ex: 9999-9999"
+                #{ifError 'usuario.telefone'}class="input-error"#{/ifError}>
+            <span class="field-error">#{error 'usuario.telefone' /}</span>
         </div>
 
-        <div class="form-actions"> 
+        <div class="form-actions">
             <a href="@{Application.index()}" class="btn btn-secondary">Cancelar</a>
             <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
         </div>

@@ -1,0 +1,68 @@
+#{extends 'main.html' /}
+#{set title:'Detalhes do Objeto' /}
+
+#{set 'moreStyles'}
+<link rel="stylesheet" type="text/css" href="@{'/public/stylesheets/listagem.css'}">
+<link rel="stylesheet" type="text/css" href="@{'/public/stylesheets/perfil.css'}">
+#{/set}
+
+<div class="detail-container">
+    <div class="detail-card">
+
+        <div class="detail-card-header">
+            <h2>📦 ${objeto.nome}</h2>
+            <span class="badge badge-${objeto.statusObjeto.name().toLowerCase()}">${objeto.statusObjeto.rotulo}</span>
+        </div>
+
+        <div class="detail-card-foto">
+            #{if objeto.temFoto()}
+            <img src="@{Objetos.foto(objeto.fotoArquivo)}" alt="Foto do objeto ${objeto.nome}">
+            #{/if}
+            #{else}
+            <img src="@{'/public/images/objeto-sem-foto.svg'}" alt="Objeto sem foto" class="sem-foto">
+            #{/else}
+        </div>
+
+        <div class="detail-card-body">
+            <div class="obj-field">
+                <span class="obj-label">Descrição</span>
+                <span class="obj-value">${objeto.descricao}</span>
+            </div>
+
+            <div class="obj-field">
+                <span class="obj-label">Local</span>
+                <span class="obj-value">${objeto.local}</span>
+            </div>
+
+            <div class="obj-field">
+                <span class="obj-label">Data</span>
+                <span class="obj-value">${objeto.dataAchado?.format('dd/MM/yyyy') ?: 'Não informada'}</span>
+            </div>
+
+            <div class="obj-field">
+                <span class="obj-label">Registrado por</span>
+                <span class="obj-value">
+                    #{if donoVisivel}
+                    <a href="@{Usuarios.perfil(objeto.usuario.id)}">${objeto.usuario.nome}</a>
+                    #{/if}
+                    #{else}
+                    ${objeto.usuario?.nome ?: 'Não informado'}
+                    #{/else}
+                </span>
+            </div>
+
+            #{if donoVisivel}
+            <div class="obj-field">
+                <span class="obj-label">Contato</span>
+                <span class="obj-value">${objeto.usuario.telefone}</span>
+            </div>
+            #{/if}
+        </div>
+
+        <div class="detail-card-actions">
+            <a href="@{Objetos.listar()}" class="btn-action">Voltar</a>
+            #{acoesObjeto objeto:objeto, usuario:usuarioLogado /}
+        </div>
+
+    </div>
+</div>

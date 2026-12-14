@@ -73,6 +73,118 @@
     font-family: inherit;
 }
 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+/* ===== Campo de foto (arquivo) e textos de ajuda ===== */
+.form-group input[type="file"] {
+    padding: 10px;
+    background-color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* Caixinha "Remover a foto atual" */
+.form-group .check-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.form-group .check-option input[type="checkbox"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #3498db;
+}
+
+/* ===== Mensagens de erro dos campos (validação) ===== */
+/* Texto vermelho embaixo do campo; some sozinho quando não há erro */
+.field-error {
+    display: block;
+    margin-top: 6px;
+    color: #e74c3c;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+/* Borda vermelha no campo que tem erro (input, select e textarea) */
+.form-group .input-error {
+    border-color: #e74c3c;
+}
+
+.form-group .input-error:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+}
+
+/* ===== Botões de opção (radio) - situação do objeto ===== */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Cada opção é um "cartão" clicável (o label envolve o radio) */
+.form-group .radio-option {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: normal;
+    cursor: pointer;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+/* Sobrescreve o "width: 100%" que os inputs do formulário recebem */
+.form-group .radio-option input[type="radio"] {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #3498db;
+}
+
+.form-group .radio-option:hover {
+    border-color: #3498db;
+}
+
+/* Destaca a opção marcada */
+.form-group .radio-option:has(input[type="radio"]:checked) {
+    border-color: #3498db;
+    background-color: #ebf5fb;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    font-weight: bold;
+}
+
+/* ===== Botões ===== */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -110,16 +222,6 @@ button.btn {
     font-family: inherit;
 }
 
-.form-group textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-    font-family: inherit;
-    resize: vertical;
-}
-
-.error-messagem-form{
+.error-messagem-form {
     color: red;
 }

@@ -6,3 +6,16 @@ modules/
 documentation/
 tmp/
 data/
+/data/
+tmp/
+logs/
+modules/
+precompiled/
+test-result/
+server.pid
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+/data/

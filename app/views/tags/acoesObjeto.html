@@ -1,0 +1,10 @@
+*{ Botões Devolver / Editar / Remover. Só aparecem para o dono do objeto ou para ADM. }*
+*{ Parâmetros: objeto (o objeto) e usuario (quem está logado) }*
+#{if _objeto.podeSerGerenciadoPor(_usuario)}
+    #{if _objeto.statusObjeto.name() != 'DEVOLVIDO'}
+    <a href="@{Objetos.devolver(_objeto.id)}" class="btn-action return">Devolver</a>
+    #{/if}
+    <a href="@{Objetos.editar(_objeto.id)}" class="btn-action edit">Editar</a>
+    <a href="@{Objetos.remover(_objeto.id)}" class="btn-action delete"
+        onclick="return confirm('Tem certeza que deseja remover este objeto?');">Remover</a>
+#{/if}

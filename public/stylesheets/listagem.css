@@ -19,10 +19,16 @@
     gap: 10px;
 }
 
-.filter-form input {
+.filter-form input,
+.filter-form select {
     padding: 8px;
     border: 1px solid #ccc;
     border-radius: 4px;
+}
+
+.filter-form select {
+    background-color: #ffffff;
+    cursor: pointer;
 }
 
 table {
@@ -43,6 +49,13 @@ th {
     color: #2c3e50;
 }
 
+.empty-message {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 30px 0;
+}
+
+/* ===== Botões de ação ===== */
 .btn-action {
     text-decoration: none;
     padding: 6px 12px;
@@ -69,6 +82,39 @@ th {
     background-color: #00b8f0;
 }
 
+/* Coluna "Ações" das tabelas de objetos: botões lado a lado, quebrando linha se faltar espaço */
+.acoes .btn-action {
+    display: inline-block;
+    margin: 0 4px 4px 0;
+}
+
+.acoes .btn-action.delete {
+    margin-left: 0;
+}
+
+/* ===== Selos de status do objeto (Achado / Perdido / Devolvido) ===== */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.badge-achado {
+    background-color: #27ae60;
+}
+
+.badge-perdido {
+    background-color: #e67e22;
+}
+
+.badge-devolvido {
+    background-color: #2980b9;
+}
+
+/* ===== Botão do filtro ===== */
 .filter-form .btn-primary {
     background-color: #2c3e50;
     color: white;
@@ -85,6 +131,7 @@ th {
     transform: translateY(-2px);
 }
 
+/* ===== Texto cortado com balão (tooltip) ===== */
 .desc-cell {
     position: relative;
     cursor: help;
